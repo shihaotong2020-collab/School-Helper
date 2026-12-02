@@ -3,6 +3,8 @@
 Start with `node --env-file=.env server/app.mjs` and open http://127.0.0.1:3000.
 
 ## Done
+Click Give feedback after an explanation, describe what could help, and press Check. The AI responds in the same chat using the previous explanation and your feedback.
+
 Click Related topics under an answer for three connected ideas. Use Follow-up to ask about one by name or number. The suggestions stay in the same chat.
 
 Privacy reminders appear beside questions, follow-ups, quiz answers, and report notes. While a student types or pastes a likely address or email in a question or reply, the browser shows a reminder immediately. This includes emails written like “student at example dot org”. Removing it restores the usual message. Report notes use the same check before saving.
@@ -40,16 +42,6 @@ After each save point, push it to GitHub.
 
 ## Next
 Try the help styles with classroom questions and review factual accuracy before recording the demo.
-
-## Maybe Later
-
-
-
-
-
-
-
-- The user can provide feedback on explanations to improve AI responses.
 
 The water-cycle practice passage follows [USGS Water Science School](https://www.usgs.gov/special-topics/water-science-school/water-cycle).
 

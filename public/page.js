@@ -44,6 +44,7 @@ function hintHistory(turns) {
 }
 let previous;
 let turns = [];
+let givingFeedback = false;
 let answeringQuiz = false;
 function openQuizAnswer() {
   openReply(false);
@@ -245,6 +246,7 @@ function captureTerm() {
 document.addEventListener('selectionchange', captureTerm);
 next.addEventListener('input', () => { selectedContext = undefined; });
 function openReply(askForTerm) {
+  givingFeedback = false;
   answeringQuiz = false;
   clarifying = askForTerm;
   selectedContext = undefined;
@@ -255,6 +257,11 @@ function openReply(askForTerm) {
 }
 follow.onclick = () => openReply(false);
 clarify.onclick = () => openReply(true);
+document.querySelector('#feedback').onclick = () => {
+  openReply(false);
+  givingFeedback = true;
+  continuation.querySelector('label').textContent = 'What helped or felt confusing? Try “Use a shorter example.”';
+};
 function select(mode) {
   if (!Object.hasOwn(styles, mode)) mode = 'simple';
   form.elements.mode.value = mode;
@@ -382,7 +389,7 @@ async function submit(isFollow, submitted, mode, output) {
 form.onsubmit = continuation.onsubmit = event => {
   event.preventDefault();
   const isFollow = event.currentTarget === continuation;
-  submit(isFollow, (isFollow ? next : question).value.trim(), isFollow && answeringQuiz ? 'quizFeedback' : isFollow && clarifying ? 'clarify' : form.elements.mode.value, isFollow ? status : result);
+  submit(isFollow, (isFollow ? next : question).value.trim(), isFollow && givingFeedback ? 'feedback' : isFollow && answeringQuiz ? 'quizFeedback' : isFollow && clarifying ? 'clarify' : form.elements.mode.value, isFollow ? status : result);
 };
 for (const [mode, prompt] of Object.entries(quickReplies)) {
   document.getElementById(mode).onclick = () => submit(true, prompt, mode, replyStatus);

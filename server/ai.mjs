@@ -2,6 +2,7 @@ import { getKey, rejectKey, DisplayError } from './keys.mjs';
 export { getKey, DisplayError };
 
 export const modes = {
+  feedback: 'Use the student feedback to revise your previous explanation of the same question. Keep what helped, change what was confusing, and directly show the improved explanation. If the feedback is unclear, ask one focused question. Keep homework hints and safety rules in effect.',
   related: 'Suggest three distinct, safe middle-school topics closely connected to the current discussion. Number them and explain each connection in one short sentence. For homework, suggest concepts to explore and leave the assigned answer to the student. For an unsafe request, suggest only safe alternatives.',
   quiz: 'Ask one short, answerable practice question about the school concept in the conversation. Use a new example, especially for homework. Do not include the answer. For unsafe or off-topic content, redirect to a safe school topic.',
   quizFeedback: 'Compare the student attempt to the practice question in the previous assistant message. If correct, say why briefly. If incorrect or incomplete, point out one thing to reconsider and offer a useful hint without giving away the answer. Follow the usual safety rules.',
