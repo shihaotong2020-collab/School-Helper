@@ -32,7 +32,7 @@ const status = continuation.querySelector('[role=status]');
 const replies = document.querySelector('#replies');
 const replyStatus = document.querySelector('#reply-status');
 // Keep the original assignment and the latest student-written progress even after many hint clicks.
-const quickReplies = {quiz:'Quiz me on this topic.', homework:'Give me one more hint for this problem.', example:'Give me an example of that.', analogy:'Explain that with an analogy.'};
+const quickReplies = {related:'What other school topics connect to this?', quiz:'Quiz me on this topic.', homework:'Give me one more hint for this problem.', example:'Give me an example of that.', analogy:'Explain that with an analogy.'};
 function hintHistory(turns) {
   const progress = turns.findLastIndex(turn => !Object.values(quickReplies).includes(turn.question));
   const indices = new Set([0, progress, turns.length - 1].filter(i => i >= 0 && i < turns.length));

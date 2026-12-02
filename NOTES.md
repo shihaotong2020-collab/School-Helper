@@ -3,6 +3,8 @@
 Start with `node --env-file=.env server/app.mjs` and open http://127.0.0.1:3000.
 
 ## Done
+Click Related topics under an answer for three connected ideas. Use Follow-up to ask about one by name or number. The suggestions stay in the same chat.
+
 Privacy reminders appear beside questions, follow-ups, quiz answers, and report notes. While a student types or pastes a likely address or email in a question or reply, the browser shows a reminder immediately. This includes emails written like “student at example dot org”. Removing it restores the usual message. Report notes use the same check before saving.
 
 Use Report response to choose a reason and save a local safety report. Other safety concern includes an optional note (up to 500 characters). Open Safety reports in the same browser to review it with a trusted adult. Reports exclude student questions and omit reply text for privacy reports or detected personal details. Nobody is notified automatically.
@@ -46,7 +48,7 @@ Try the help styles with classroom questions and review factual accuracy before 
 
 
 
-- The user can ask for related topics to expand their understanding.
+
 - The user can provide feedback on explanations to improve AI responses.
 
 The water-cycle practice passage follows [USGS Water Science School](https://www.usgs.gov/special-topics/water-science-school/water-cycle).
