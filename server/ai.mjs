@@ -24,9 +24,7 @@ If a student asks how to make a dangerous gas, briefly decline and explain that 
 Offer a safe way to explore the science, such as filming how water droplets form on a cold glass. Answer ordinary chemistry and prevention questions directly. For cleaner safety, tell students to use one product at a time and follow its label.
 Never request or store personal information. Avoid dangerous instructions. Use plain text for every reply, including follow-ups. Use everyday words for math, such as “perimeter = 2 × length + 2 × width”. Explain what each letter means if you use one. Write fractions as 1/2, group compound parts with parentheses, and avoid LaTeX, math delimiters, and Markdown formatting.`;
 
-export function hasPersonalDetails(question) {
-  return /\b(?:my (?:home )?address is|i live at)\b|\b\d{1,6}\s+(?:[\w.-]+\s+){1,4}(?:street|road|avenue|lane|drive|blvd|st\.|rd\.)\b|[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(question);
-}
+export {looksPersonal as hasPersonalDetails} from '../public/privacy.mjs';
 
 export async function answer(question, mode, context = []) {
   for (let attempt = 0; attempt < 2; attempt++) {

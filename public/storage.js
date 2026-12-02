@@ -1,3 +1,5 @@
+import {looksPersonal} from './privacy.mjs';
+export {looksPersonal};
 const key = 'school-helper-v1';
 const samples = [
   {mode:'simple', title:'Moving particles', question:'Why do particles in a gas move faster on average when the gas gets hotter?'},
@@ -18,10 +20,6 @@ export function load() {
   return {mode, samples};
 }
 
-export function looksPersonal(text) {
-  const personal = /\b(?:my (?:home )?address is|i live at)\b|[\w.+-]+@[\w.-]+\.[a-z]{2,}|\b\d{1,6}\s+(?:[\w.-]+\s+){1,4}(?:street|road|avenue|lane|drive|blvd|st|rd)\b/i;
-  return personal.test(text);
-}
 function hasPersonalDetails(turn) {
   return looksPersonal(turn.question) || looksPersonal(turn.answer);
 }
