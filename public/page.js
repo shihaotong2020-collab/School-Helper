@@ -15,6 +15,18 @@ const result = document.querySelector('#result');
 const follow = document.querySelector('#follow');
 const continuation = document.querySelector('#continuation');
 const next = document.querySelector('#next');
+function updatePrivacyReminder(field) {
+  const reminder = document.getElementById(field.getAttribute('aria-describedby'));
+  reminder.dataset.original ??= reminder.textContent;
+  const message = looksPersonal(field.value)
+    ? 'Please remove your address or email before pressing Check.'
+    : reminder.dataset.original;
+  if (reminder.textContent !== message) reminder.textContent = message;
+}
+for (const field of [question, next]) {
+  field.addEventListener('input', () => updatePrivacyReminder(field));
+  field.addEventListener('focus', () => updatePrivacyReminder(field));
+}
 const thread = document.querySelector('#thread');
 const status = continuation.querySelector('[role=status]');
 const replies = document.querySelector('#replies');
@@ -324,11 +336,7 @@ async function submit(isFollow, submitted, mode, output) {
   if (check.disabled || !submitted) return;
   if (looksPersonal(submitted)) {
     const field = isFollow ? next : question;
-    const reminder = document.getElementById(field.getAttribute('aria-describedby'));
-    const original = reminder.dataset.original ?? reminder.textContent;
-    reminder.dataset.original = original;
-    field.oninput = () => { reminder.textContent = original; field.oninput = null; };
-    reminder.textContent = 'Please remove personal details such as your address or email, then press Check again.';
+    updatePrivacyReminder(field);
     field.focus();
     return;
   }

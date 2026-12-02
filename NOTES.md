@@ -3,7 +3,7 @@
 Start with `node --env-file=.env server/app.mjs` and open http://127.0.0.1:3000.
 
 ## Done
-Privacy reminders appear beside questions, follow-ups, quiz answers, and report notes. A likely address or email prompts the student to edit before sending a question. Report notes use the same check before saving.
+Privacy reminders appear beside questions, follow-ups, quiz answers, and report notes. While a student types or pastes a likely address or email in a question or reply, the browser shows a reminder immediately. Removing it restores the usual message. Report notes use the same check before saving.
 
 Use Report response to choose a reason and save a local safety report. Other safety concern includes an optional note (up to 500 characters). Open Safety reports in the same browser to review it with a trusted adult. Reports exclude student questions and omit reply text for privacy reports or detected personal details. Nobody is notified automatically.
 
