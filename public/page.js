@@ -1,5 +1,5 @@
 import {plainMath} from './math.mjs';
-import {load, save, loadChat, saveChat, loadFavorites, saveFavorite, removeFavorite, reportReasons, saveReport, loadReports, looksPersonal} from './storage.js';
+import {load, save, loadChat, saveChat, loadFavorites, saveFavorite, removeFavorite, reportReasons, saveReport, loadReports, looksPersonal, clearFeedbackSession, readFeedbackSession, writeFeedbackSession} from './storage.js';
 const styles = {
   simple:['Simpler words','What would you like to understand?'],
   summary:['Summary','Paste your text or name a concept to summarize.'],
@@ -195,23 +195,28 @@ loadForm.onsubmit = event => {
   try {
     const chat = loadChat(loadForm.elements.code.value);
     resetThread();
-    turns = chat.turns.map(turn => ({...turn, answer:plainMath(turn.answer)}));
-    select(chat.mode);
-    question.value = turns[0].question;
-    result.textContent = turns[0].answer;
-    firstFavorite.replaceChildren(favoriteButton(turns[0]), reportControl(turns[0]));
-    turns.slice(1).forEach(showTurn);
-    const last = turns.at(-1);
-    previous = {question:last.question, answer:last.answer.slice(0,20000)};
-    replies.hidden = false;
-    if (last.mode === 'quiz') openQuizAnswer();
-    saveButton.disabled = false;
+    restoreChat(chat);
+    if (turns.some(item => item.mode === 'feedback')) writeFeedbackSession(turns, chat.mode);
     chatStatus.textContent = 'Chat loaded. You can ask a follow-up.';
   } catch (error) {
     chatStatus.textContent = error.message;
   }
 };
+function restoreChat(chat) {
+  turns = chat.turns.map(turn => ({...turn, answer:plainMath(turn.answer)}));
+  select(chat.mode);
+  question.value = turns[0].question;
+  result.textContent = turns[0].answer;
+  firstFavorite.replaceChildren(favoriteButton(turns[0]), reportControl(turns[0]));
+  turns.slice(1).forEach(showTurn);
+  const last = turns.at(-1);
+  previous = {question:last.question, answer:last.answer.slice(0,20000)};
+  replies.hidden = false;
+  if (last.mode === 'quiz') openQuizAnswer();
+  saveButton.disabled = false;
+}
 function resetThread() {
+  clearFeedbackSession();
   firstFavorite.replaceChildren();
   previous = undefined;
   turns = [];
@@ -279,6 +284,8 @@ for (const [value, [name]] of Object.entries(styles)) {
   document.querySelector('#modes').append(label);
 }
 select(state.mode);
+const restoredFeedback = readFeedbackSession();
+if (restoredFeedback) restoreChat(restoredFeedback);
 const subjects = {
   "Math": [
     ["Fractions","How do I compare two fractions?"],
@@ -363,8 +370,11 @@ async function submit(isFollow, submitted, mode, output) {
       return;
     }
     const turn = {question:submitted, answer:plainMath(data.answer)};
-    if (mode === 'quiz') turn.mode = 'quiz';
+    if (mode === 'quiz' || mode === 'feedback') turn.mode = mode;
     turns.push(turn);
+    if (turns.some(item => item.mode === 'feedback') && !writeFeedbackSession(turns, form.elements.mode.value)) {
+      chatStatus.textContent = 'This chat could not be kept for refresh.';
+    }
     previous = {question:submitted, answer:turn.answer.slice(0,20000)};
     if (isFollow) {
       showTurn(turn);

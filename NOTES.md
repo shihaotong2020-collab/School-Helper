@@ -3,7 +3,7 @@
 Start with `node --env-file=.env server/app.mjs` and open http://127.0.0.1:3000.
 
 ## Done
-Click Give feedback after an explanation, describe what could help, and press Check. The AI responds in the same chat using the previous explanation and your feedback.
+Click Give feedback after an explanation, describe what could help, and press Check. After a feedback revision arrives, refreshing this tab restores the conversation so you can continue. Use Save chat to keep it for later.
 
 Click Related topics under an answer for three connected ideas. Use Follow-up to ask about one by name or number. The suggestions stay in the same chat.
 

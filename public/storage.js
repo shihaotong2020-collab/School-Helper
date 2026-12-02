@@ -95,3 +95,22 @@ export function saveReport(reason, answer, note = '') {
   if (reason !== 'Personal information' && !hasPersonalDetails({question:'', answer})) record.answer = answer;
   localStorage.setItem(reportKey, JSON.stringify([record, ...loadReports()]));
 }
+
+const feedbackKey = 'school-helper-feedback-session';
+export function clearFeedbackSession() {
+  try { sessionStorage.removeItem(feedbackKey); } catch {}
+}
+export function readFeedbackSession() {
+  try {
+    const chat = JSON.parse(sessionStorage.getItem(feedbackKey));
+    if (allowed.includes(chat?.mode) && Array.isArray(chat.turns) && chat.turns.length &&
+        chat.turns.every(t => typeof t?.question === 'string' && typeof t.answer === 'string' && !hasPersonalDetails(t))) return chat;
+  } catch {}
+}
+export function writeFeedbackSession(turns, mode) {
+  try {
+    if (turns.some(hasPersonalDetails)) { clearFeedbackSession(); return false; }
+    sessionStorage.setItem(feedbackKey, JSON.stringify({turns, mode}));
+    return true;
+  } catch { return false; }
+}
